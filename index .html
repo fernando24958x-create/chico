@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajude o Chico</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      background: linear-gradient(to bottom, #fff1f2, #ffffff);
+      color: #333;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    h1, h2, h3 { margin-top: 0; }
+
+    .title { text-align: center; }
+
+    .title h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .title p {
+      color: #666;
+      font-size: 18px;
+    }
+
+    /* 🐶 foto do Chico bem quadrada */
+    .foto-chico {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .meta { text-align: center; }
+
+    .valor {
+      font-size: 44px;
+      color: #e11d48;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .arrecadado {
+      font-size: 28px;
+      font-weight: bold;
+      color: #16a34a;
+      margin: 10px 0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 20px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 15px 0 5px;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: #e11d48;
+      transition: width 0.4s ease;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #e11d48;
+      color: white;
+      padding: 16px 28px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    .btn:hover { background: #be123c; }
+
+    .qr-box {
+      margin-top: 20px;
+      display: none;
+      text-align: center;
+    }
+
+    .qr-box img {
+      width: 220px;
+      height: 220px;
+      object-fit: contain;
+      margin: 10px auto;
+      display: block;
+      aspect-ratio: auto;
+    }
+
+    footer {
+      text-align: center;
+      color: #999;
+      font-size: 14px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="title">
+      <h1>🐾 Ajude o Chico</h1>
+      <p>
+      </p>
+    </div>
+
+    <div class="card">
+      <!-- 📸 TROQUE pela foto real do Chico -->
+      <img class="foto-chico" src="chico4.jpeg" alt="Chico" />
+    </div>
+
+    <div class="card">
+      <h2>❤️ A história do Chico</h2>
+      <p>
+      Oi, pessoal 🐶
+      Quero compartilhar uma situação delicada com vocês.
+      O Chico, meu buldogue francês, passou recentemente por uma cirurgia no estômago e intestino (que custou por volta de R$4.200).
+      Infelizmente, ele teve algumas complicações no pós-operatório e agora vai precisar de uma nova cirurgia, no valor de R$ 3.800.
+      Infelizmente os custos são altos, e por isso criamos esta vaquinha para ajudar no tratamento dele.
+
+      O Chico é muito amado e estamos fazendo tudo por ele.
+      </p>
+    </div>
+
+    <div class="card meta">
+      <h2>Meta da vaquinha</h2>
+      <div class="valor">R$ 3.800</div>
+
+
+      <div style="margin-top:20px;">
+        <button class="btn" onclick="mostrarQR()">💝 Fazer doação</button>
+      </div>
+
+      <div class="qr-box" id="qrBox">
+        <p><strong>Escaneie o QR Code Pix:</strong></p>
+
+        <!-- 🔴 COLOQUE A IMAGEM DO SEU QR CODE AQUI -->
+        <img src="pix.jpeg" alt="QR Code Pix" />
+
+        <p style="font-size:14px; color:#666;">
+          Chave Pix: <strong>14479640630</strong>
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      Obrigado por ajudar o Chico ❤️
+    </footer>
+
+  </div>
+
+  <script>
+    const meta = 3810;
+    let total = 0; // começa zerado
+
+    function atualizar() {
+      document.getElementById("total").textContent = total.toFixed(2);
+      const percent = Math.min((total / meta) * 100, 100);
+      document.getElementById("progress").style.width = percent + "%";
+      document.getElementById("percent").textContent = percent.toFixed(0) + "% da meta";
+    }
+
+    function mostrarQR() {
+      document.getElementById("qrBox").style.display = "block";
+    }
+
+    atualizar();
+  </script>
+</body>
+</html>
+
